@@ -1,59 +1,108 @@
-# FinancialAgentFrontend
+# Financial Agent Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.7.
+Financial Agent Frontend 是金融自動化助理系統的前端專案，負責提供台股資料查詢、視覺化與操作介面。此專案預計與後端服務協作，呈現即時行情、歷史資料、快取後的查詢結果與金融資料管理流程。
 
-## Development server
+## 專案定位
 
-To start a local development server, run:
+本前端專案是 Financial Agent 系統的使用者介面層，後端服務則負責資料擷取、快取與儲存。
 
-```bash
-ng serve
+後端服務簡述：
+
+> Financial Agent Backend 是以 NestJS 建置的金融自動化助理後端服務，串接 FinMind API 取得台股即時與歷史資料，並整合 Redis 快取機制與 PostgreSQL 資料管理，提供 Taiwan stock market financial data agent 所需的資料存取與服務介面。
+
+前端主要目標：
+
+- 提供台股資料查詢與金融資料操作入口
+- 串接後端 API，呈現即時與歷史市場資料
+- 支援未來擴充圖表、篩選、觀察清單與自動化分析結果
+- 透過 Angular SSR 改善首屏載入與部署彈性
+
+## 技術組成
+
+- Angular 21
+- Angular SSR
+- TypeScript 5.9
+- RxJS
+- Express SSR server
+- Tailwind CSS 4 / PostCSS
+- Vitest
+- npm 11
+
+## 專案結構
+
+```text
+financial-agent-frontend/
+├── public/                 # 靜態資源
+├── src/
+│   ├── app/                # Angular application root、routes、config
+│   ├── main.ts             # Browser bootstrap entry
+│   ├── main.server.ts      # Server bootstrap entry
+│   ├── server.ts           # SSR Express server entry
+│   ├── styles.css          # Global styles
+│   └── index.html          # HTML shell
+├── angular.json            # Angular workspace configuration
+├── package.json            # Scripts and dependencies
+├── tsconfig*.json          # TypeScript configuration
+└── README.md
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## 開發環境
 
-## Code scaffolding
+建議使用：
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js 20 或更新版本
+- npm 11
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+安裝依賴：
 
 ```bash
-ng generate --help
+npm install
 ```
 
-## Building
-
-To build the project run:
+啟動本地開發伺服器：
 
 ```bash
-ng build
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+啟動後開啟：
 
-## Running unit tests
+```text
+http://localhost:4200/
+```
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 常用指令
+
+建立 production build：
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+開發模式持續建置：
 
 ```bash
-ng e2e
+npm run watch
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+執行單元測試：
 
-## Additional Resources
+```bash
+npm test
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+執行 SSR build 後的 server：
+
+```bash
+npm run serve:ssr:financial-agent-frontend
+```
+
+## 分支策略
+
+本專案規劃使用三個主要分支：
+
+- `master`：保留在第一個初始化 commit，作為專案起始點
+- `main`：穩定版本分支
+- `develop`：日常開發整合分支
+
+一般功能開發建議從 `develop` 建立 feature branch，完成後再合併回 `develop`，並依發布需求同步到 `main`。
